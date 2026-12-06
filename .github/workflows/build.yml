@@ -11,11 +11,14 @@ jobs:
     runs-on: ubuntu-22.04
     container: nvidia/cuda:12.4.1-devel-ubuntu22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install CMake
+        # the distribution's CMake (3.22) is older than CMakeLists.txt requires.
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends cmake python3 python3-pip
+          apt-get install -y --no-install-recommends python3 python3-pip make
+          pip3 install "cmake>=3.24"
+          cmake --version
       - name: Build kernels and bench_gemm
         run: |
           cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES="80;86;89"
@@ -24,8 +27,8 @@ jobs:
   python:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Lint
