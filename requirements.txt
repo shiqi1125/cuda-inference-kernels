@@ -1,0 +1,9 @@
+torch>=2.2
+numpy
+pytest
+# TensorRT pipeline
+timm>=0.9
+onnx>=1.15
+onnxruntime-gpu>=1.17
+tensorrt>=10.0
+pillow

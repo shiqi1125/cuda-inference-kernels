@@ -1,0 +1,12 @@
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.so
+profiles/
+models/
+data/
+*.engine
+*.onnx
+*.cache
+.pytest_cache/
